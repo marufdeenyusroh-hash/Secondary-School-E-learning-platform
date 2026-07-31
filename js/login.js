@@ -259,6 +259,10 @@ async function register()  {
 // LOGIN
 // ==========================================
 
+// ==========================================
+// LOGIN
+// ==========================================
+
 async function login() {
 
     const username =
@@ -266,51 +270,78 @@ async function login() {
 
     const password =
         document.getElementById("loginPassword").value;
-    const hashedPassword = await hashPassword(password);
+
+    // Check fields first
     if (!username || !password) {
 
         alert("Please fill out all fields.");
-        return;
 
+        return;
     }
 
-    const users =
-        JSON.parse(localStorage.getItem("learningUsers")) || [];
+    // Hash entered password
+    const hashedPassword =
+        await hashPassword(password);
 
+    // Get existing users
+    const users =
+        JSON.parse(
+            localStorage.getItem("learningUsers")
+        ) || [];
+
+    // Find matching user
     const user = users.find(storedUser => {
 
-    if (!storedUser.username) {
-        return false;
-    }
+        // Ignore old users without username
+        if (!storedUser.username) {
+            return false;
+        }
 
-    return (
-        storedUser.username.toLowerCase() ===
-        username.toLowerCase() &&
-        storedUser.password === hashedPassword
-    );
+        return (
+            storedUser.username.toLowerCase() ===
+            username.toLowerCase() &&
 
-});
+            storedUser.password ===
+            hashedPassword
+        );
+
+    });
+
+    // User not found
     if (!user) {
 
         alert("Invalid username or password.");
-        return;
 
+        return;
     }
 
+    // Check department
     if (user.department !== department) {
 
-        alert(`This account belongs to the ${user.department} department.`);
-        return;
+        alert(
+            `This account belongs to the ${user.department} department.`
+        );
 
+        return;
     }
 
+    // Save logged-in user
     localStorage.setItem(
         "currentUser",
         JSON.stringify(user)
     );
 
-    function goHome() {
-    alert("Back button clicked");
-    window.location.href = "index.html";
+    // Go to dashboard
+    window.location.href = "dashboard.html";
 }
+
+
+// ==========================================
+// BACK TO HOME
+// ==========================================
+
+function goHome() {
+
+    window.location.href = "index.html";
+
 }
