@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login</title>
+
+    <link rel="stylesheet" href="css/login.css">
+</head>
+
+<body>
+
+    <button class="back-btn" onclick="goHome()">← Back</button>
+
+    <!-- LEFT SIDE -->
+    <div class="left">
+
+        <h1 id="departmentTitle">
+            Level Up<br>Your Learning Skills.
+        </h1>
+
+        <p>
+            Sign in to access your personalized learning dashboard —
+            Video Lessons, Notes, Past Questions and Quizzes.
+        </p>
+
+        <ul class="features">
+            <li>✔ Video Lessons</li>
+            <li>✔ Lesson Notes</li>
+            <li>✔ Past Questions</li>
+            <li>✔ Quizzes</li>
+        </ul>
+
+    </div>
+
+
+    <!-- RIGHT SIDE -->
+    <div class="right">
+
+        <div class="form-box">
+
+            <!-- LOGIN FORM -->
+            <div id="loginForm">
+
+                <h2>Welcome back</h2>
+
+                <p>
+                    Sign in to your account to continue
+                </p>
+
+                <div class="input-box">
+
+                    <label for="loginUsername">
+                    Username
+                    </label>
+
+                    <input
+                     type="text"
+                    id="loginUsername"
+                    placeholder="Enter your username">
+                </div>
+
+
+                <div class="input-box">
+
+                    <label for="loginPassword">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Enter your password"
+                    >
+
+                    <span
+                        onclick="togglePassword('loginPassword')"
+                        title="Show password"
+                    >
+                        👁
+                    </span>
+
+                </div>
+
+
+                <div class="options">
+
+                    <label>
+                        <input type="checkbox">
+                        Remember me
+                    </label>
+
+                    <a href="#" onclick="forgotPassword(event)">
+                        Forgot password?
+                    </a>
+
+                </div>
+
+
+                <button onclick="login()">
+                    Sign in →
+                </button>
+
+
+                <p class="switch-text">
+
+                    Don't have an account?
+
+                    <a href="#" onclick="showRegister(event)">
+                        Register
+                    </a>
+
+                </p>
+
+            </div>
+
+
+            <!-- REGISTER FORM -->
+            <div id="registerForm" style="display: none;">
+
+                <h2>Create Account</h2>
+
+                <p>
+                    Register to start learning
+                </p>
+
+
+                <div class="input-box">
+
+                    <label for="regName">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="regName"
+                        placeholder="Enter your full name"
+                    >
+
+                </div>
+                    <div class="input-box">
+
+                <label for="regUsername">
+                Username
+                </label>
+
+                <input
+                type="text"
+                id="regUsername"
+                placeholder="Choose a unique username"
+                 >
+
+                </div>
+
+
+                <div class="input-box">
+
+                    <label for="regSchool">
+                        School Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="regSchool"
+                        placeholder="Enter your school name"
+                    >
+
+                </div>
+
+
+                <div class="input-box">
+
+                    <label for="regGender">
+                        Gender
+                    </label>
+
+                    <select id="regGender">
+
+                        <option value="" disabled selected>
+                            Select Gender
+                        </option>
+
+                        <option value="Male">
+                            Male
+                        </option>
+
+                        <option value="Female">
+                            Female
+                        </option>
+
+                        <option value="Other">
+                            Rather not say
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="input-box">
+
+                    <label for="regPassword">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="regPassword"
+                        placeholder="Create a password"
+                    >
+
+                    <span
+                        onclick="togglePassword('regPassword')"
+                        title="Show password"
+                    >
+                        👁
+                    </span>
+
+                </div>
+
+
+                <div class="input-box">
+
+                    <label for="regConfirmPassword">
+                        Confirm Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="regConfirmPassword"
+                        placeholder="Confirm your password"
+                    >
+
+                    <span
+                        onclick="togglePassword('regConfirmPassword')"
+                        title="Show password"
+                    >
+                        👁
+                    </span>
+
+                </div>
+
+
+                <button onclick="register()">
+                    Register
+                </button>
+
+
+                <p class="switch-text">
+
+                    Already have an account?
+
+                    <a href="#" onclick="showLogin(event)">
+                        Login
+                    </a>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+<script src="js/storage.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>
+</body>
+</html>
